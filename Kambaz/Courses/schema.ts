@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 const courseSchema = new mongoose.Schema({
   _id: String,
   name: String,
+  createdBy: { type: String, immutable: true },
   number: String,
   credits: Number,
   description: String,

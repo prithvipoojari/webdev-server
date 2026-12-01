@@ -4,6 +4,9 @@ export default function CoursesDao(db) {
   function findAllCourses() {
     return model.find();
   }
+  function findCoursesByCreator(userId) {
+    return model.find({ createdBy: userId });
+  }
   function findCourseById(courseId) {
     return model.findById(courseId);
   }
@@ -17,5 +20,5 @@ export default function CoursesDao(db) {
   function updateCourse(courseId, courseUpdates) {
     return model.updateOne({ _id: courseId }, { $set: courseUpdates });
   }
-  return { findAllCourses, findCourseById, createCourse, deleteCourse, updateCourse };
+  return { findAllCourses, findCoursesByCreator, findCourseById, createCourse, deleteCourse, updateCourse };
 }
