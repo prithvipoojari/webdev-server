@@ -11,6 +11,8 @@ import CourseRoutes from "./Kambaz/Courses/routes";
 import ModuleRoutes from "./Kambaz/Modules/routes";
 import AssignmentRoutes from "./Kambaz/Assignments/routes";
 import EnrollmentRoutes from "./Kambaz/Enrollments/routes";
+import QuizRoutes from "./Kambaz/Quizzes/routes";
+import QuizAttemptRoutes from "./Kambaz/QuizAttempts/routes";
 const CONNECTION_STRING =
   process.env.DATABASE_CONNECTION_STRING ||
   "mongodb://127.0.0.1:27017/kambaz";
@@ -42,6 +44,8 @@ Lab5(app);
 Hello(app);
 AssignmentRoutes(app, db);
 EnrollmentRoutes(app, db);
+QuizRoutes(app, db);
+QuizAttemptRoutes(app, db);
 app.get("/", (req, res) => {
   res.send("Welcome to Full Stack Development!");
 });
