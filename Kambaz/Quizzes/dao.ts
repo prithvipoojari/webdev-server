@@ -10,20 +10,17 @@ export type SubmittedAnswer = {
 };
 
 export function gradeQuiz(quiz: Pick<Quiz, "questions">, answers: SubmittedAnswer[]) {
-  const questions = new Map((quiz.questions ?? [])
-    .filter((question) => question != null)
-    .map((question) => [question._id, question]));
   const submittedAnswers = new Map(answers.map(({ question, answer }) => [question, answer]));
   const gradedAnswers: GradedAnswer[] = [];
 
-  for (const [questionId, answer] of submittedAnswers) {
-    const question = questions.get(questionId);
+  for (const question of quiz.questions ?? []) {
     if (!question) continue;
+    const answer = submittedAnswers.get(question._id) ?? null;
 
     let correct = false;
     switch (question.type) {
       case "MULTIPLE_CHOICE":
-        correct = (question.choices ?? []).some(
+        correct = typeof answer === "string" && (question.choices ?? []).some(
           (choice) => choice?.correct === true && choice._id === answer,
         );
         break;
@@ -34,14 +31,14 @@ export function gradeQuiz(quiz: Pick<Quiz, "questions">, answers: SubmittedAnswe
         if (typeof answer === "string") {
           const normalized = answer.trim().toLowerCase();
           correct = (question.possibleAnswers ?? []).some(
-            (possibleAnswer) => possibleAnswer?.toLowerCase() === normalized,
+            (possibleAnswer) => possibleAnswer?.trim().toLowerCase() === normalized,
           );
         }
         break;
     }
 
     gradedAnswers.push({
-      question: questionId,
+      question: question._id,
       answer,
       correct,
       points: correct ? (question.points ?? 0) : 0,
